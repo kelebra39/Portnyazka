@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#A64B38" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161311" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Портняжка" />
+  <meta name="description" content="Калькулятор выхода ткани по ширине рулона и граммажу, дизайн трикотажа и подбор цветов Pantone TCX." />
+  <title>Портняжка</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop / Tablet Navigation Rail (>= 840px) -->
+    <aside class="nav-rail" aria-label="Навигация">
+      <div class="rail-brand">
+        <img src="./assets/icon.png" alt="Портняжка" class="rail-logo" />
+      </div>
+      <nav class="rail-items">
+        <button class="rail-item active" data-tab="yield" aria-label="Выход">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
+          </span>
+          <span class="nav-label">Выход</span>
+        </button>
+        <button class="rail-item" data-tab="design" aria-label="Дизайн">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </span>
+          <span class="nav-label">Дизайн</span>
+        </button>
+        <button class="rail-item" data-tab="colors" aria-label="Цвет">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.71 5.63l-2.34-2.34a.996.996 0 0 0-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>
+          </span>
+          <span class="nav-label">Цвет</span>
+        </button>
+      </nav>
+      <div class="rail-footer">
+        <button class="icon-btn" id="btn-theme-rail" title="Сменить тему" aria-label="Сменить тему">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings-rail" title="Настройки API и iOS" aria-label="Настройки API и iOS">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <div class="main-area">
+      <!-- Mobile Top Utility Bar (< 840px) -->
+      <header class="mobile-topbar">
+        <div class="topbar-brand">
+          <img src="./assets/icon.png" alt="Портняжка" class="topbar-logo" />
+          <span class="topbar-title">Портняжка</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-ios-help" title="Установить на iPhone" aria-label="Как установить на iPhone">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l-1.42 1.42-1.59-1.59V16h-1.98V4.83L9.42 6.42 8 5l4-4 4 4zm4 5v11c0 1.1-.9 2-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h3v2H6v11h12V10h-3V8h3a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-theme-top" title="Сменить тему" aria-label="Сменить тему">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-settings-top" title="Настройки" aria-label="Настройки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <!-- TAB 1: FABRIC YIELD -->
+        <section class="tab-panel active" id="tab-yield" aria-labelledby="yield-heading">
+          <div class="two-col-grid">
+            <div class="col-stack">
+              <!-- Atelier Banner -->
+              <div class="banner-card">
+                <img src="./assets/atelier-banner.jpg" alt="Иллюстрация рулонов ткани и портновской ленты" class="banner-img" />
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                  <span class="badge-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3h-3z"/></svg>
+                    Выход ткани
+                  </span>
+                  <div>
+                    <h1 id="yield-heading" class="banner-title">Портняжка</h1>
+                    <p class="banner-subtitle">Расчёт метража в 1 кг по ширине и граммажу</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parameters Card -->
+              <div class="card">
+                <div class="card-header-row">
+                  <h2 class="card-title">Параметры рулона</h2>
+                  <button class="text-btn" id="btn-reset-yield">Сбросить</button>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-width" class="field-label">Ширина рулона (м)</label>
+                  <div class="input-wrap">
+                    <input id="input-width" type="text" inputmode="decimal" placeholder="Например, 1,8" value="1,8" autocomplete="off" />
+                    <button class="clear-input-btn" id="btn-clear-width" title="Очистить" aria-label="Очистить ширину">×</button>
+                  </div>
+                  <p class="field-error hidden" id="error-width">Введите ширину больше 0 (например, 1,8)</p>
+                  <p class="preset-caption">Частая ширина:</p>
+                  <div class="chips-row" id="width-presets"></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-gsm" class="field-label">Граммаж / плотность (г/м²)</label>
+                  <div class="input-wrap">
+                    <input id="input-gsm" type="text" inputmode="decimal" placeholder="Например, 240" value="240" autocomplete="off" />
+                    <button class="clear-input-btn" id="btn-clear-gsm" title="Очистить" aria-label="Очистить граммаж">×</button>
+                  </div>
+                  <p class="field-error hidden" id="error-gsm">Введите граммаж больше 0 (например, 240)</p>
+                  <p class="preset-caption">Частый граммаж:</p>
+                  <div class="chips-row" id="gsm-presets"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <!-- Result Card -->
+              <div class="card stitch-card" id="yield-result-card">
+                <div id="yield-empty" class="empty-box hidden">
+                  <div class="empty-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5.97 4.06L14.09 6l1.41 1.41L16.91 6l1.06 1.06-1.41 1.41 1.41 1.41-1.06 1.06-1.41-1.4-1.41 1.41-1.06-1.06 1.41-1.41-1.41-1.42zm-6.78.66h5v1.5h-5v-1.5zM11.5 16h-2v2H8v-2H6v-1.5h2v-2h1.5v2h2V16zm6.5 1.25h-5v-1.5h5v1.5zm0-2.5h-5v-1.5h5v1.5z"/></svg>
+                  </div>
+                  <p>Укажите ширину рулона и граммаж ткани, чтобы узнать выход в метрах на килограмм</p>
+                </div>
+
+                <div id="yield-populated" class="result-stack">
+                  <div class="hero-metric">
+                    <span class="hero-kicker">Выход ткани</span>
+                    <div class="hero-value-row">
+                      <span class="hero-number" id="res-meters-per-kg">2,31</span>
+                      <span class="hero-unit">м / кг</span>
+                    </div>
+                    <span class="hero-sub">метров в 1 килограмме</span>
+                  </div>
+
+                  <div class="metric-split">
+                    <div class="metric-tile secondary-tile">
+                      <span class="tile-label">Вес 1 погонного метра</span>
+                      <div class="tile-val-row">
+                        <span class="tile-number" id="res-kg-per-meter">0,432</span>
+                        <span class="tile-unit">кг / м</span>
+                      </div>
+                    </div>
+                    <div class="metric-tile tertiary-tile">
+                      <span class="tile-label">в граммах</span>
+                      <div class="tile-val-row">
+                        <span class="tile-number" id="res-grams-per-meter">432</span>
+                        <span class="tile-unit">г / м</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Proportional Swatch Visualizer -->
+                  <div class="swatch-viz">
+                    <div class="swatch-viz-header">
+                      <span>Схема 1 пог. метра</span>
+                      <span class="mono-tag" id="viz-dims-label">1,8 м × 1,0 м</span>
+                    </div>
+                    <div class="swatch-viz-stage">
+                      <div class="swatch-rect" id="viz-rect">
+                        <span id="viz-density-label">240 г/м²</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mathematical Formula -->
+                  <div class="formula-box">
+                    <div class="formula-title">Математический расчёт</div>
+                    <div class="formula-line" id="formula-kg">(1,8 × 240) / 1000 = 0,432 кг/м</div>
+                    <div class="formula-line primary" id="formula-yield">1000 / (1,8 × 240) = 2,31 м/кг</div>
+                  </div>
+
+                  <div class="action-row">
+                    <button class="btn-primary flex-1" id="btn-save-yield">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 11v6.97l-5-2.14-5 2.14V5h6V3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V11h-2zm4-4h-2v2h-2V7h-2V5h2V3h2v2h2v2z"/></svg>
+                      Сохранить в журнал
+                    </button>
+                    <button class="btn-outlined" id="btn-copy-yield" title="Копировать результат" aria-label="Копировать результат">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- History Section -->
+              <div class="card">
+                <div class="card-header-row">
+                  <h2 class="card-title">Журнал замеров</h2>
+                  <button class="text-btn hidden" id="btn-clear-history">Очистить</button>
+                </div>
+                <div id="history-list" class="history-list">
+                  <p class="muted-note">Сохранённые расчёты появятся здесь для быстрого сравнения рулонов</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: KNITWEAR DESIGN -->
+        <section class="tab-panel" id="tab-design" aria-labelledby="design-heading">
+          <div class="two-col-grid">
+            <div class="col-stack">
+              <div class="header-card secondary-header">
+                <span class="badge-pill dark-pill">ИИ-ателье Gemini</span>
+                <h1 id="design-heading" class="card-hero-title">Дизайн трикотажа</h1>
+                <p class="card-hero-sub">Генерация принта и цветоделение по Pantone</p>
+              </div>
+
+              <div class="card">
+                <div class="card-header-row">
+                  <h2 class="card-title">Параметры узора</h2>
+                  <button class="text-btn" id="btn-reset-design">Сбросить</button>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-design-theme" class="field-label">Тема дизайна</label>
+                  <input id="input-design-theme" class="text-input" type="text" placeholder="Например: Геометрические треугольники на белом фоне" />
+                  <p class="field-error hidden" id="error-design-theme">Укажите тему будущего дизайна</p>
+                  <div class="chips-row" id="theme-presets"></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-design-dims" class="field-label">Примерные размеры</label>
+                  <input id="input-design-dims" class="text-input" type="text" placeholder="Например: Раппорт 15×15 см, ширина полотна 180 см" />
+                  <div class="chips-row" id="dimension-presets"></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="input-design-layout" class="field-label">Расположение деталей</label>
+                  <textarea id="input-design-layout" class="text-input textarea" rows="3" placeholder="Например: Крупные треугольники по диагонали, мелкие акценты в шахматном порядке"></textarea>
+                </div>
+
+                <button class="btn-primary full-width" id="btn-generate-design">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+                  Создать дизайн
+                </button>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="card" id="design-output-card">
+                <div id="design-idle" class="empty-box">
+                  <div class="empty-circle secondary-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg>
+                  </div>
+                  <h3>Эскиз трикотажного полотна</h3>
+                  <p>Опишите тему, размеры и расположение деталей — приложение создаст узор и разделит цвета по палитре Pantone TCX</p>
+                  <div class="api-warning-banner hidden" id="design-key-notice">
+                    <span>Для генерации нужен Gemini API-ключ или адрес вашего прокси.</span>
+                    <button class="btn-outlined small-btn" id="btn-open-settings-design">Указать ключ</button>
+                  </div>
+                </div>
+
+                <div id="design-loading" class="loading-box hidden">
+                  <div class="spinner"></div>
+                  <p id="design-loading-text">Генерируем дизайн трикотажа (30–60 сек)…</p>
+                </div>
+
+                <div id="design-error" class="error-box hidden">
+                  <p id="design-error-text"></p>
+                  <button class="btn-outlined" id="btn-retry-design">Повторить</button>
+                </div>
+
+                <div id="design-result" class="result-stack hidden">
+                  <div class="generated-image-wrap">
+                    <img id="design-result-img" alt="Сгенерированный дизайн трикотажа" />
+                    <div class="img-actions">
+                      <button class="icon-pill-btn" id="btn-zoom-design" title="Увеличить">Увеличить</button>
+                      <a class="icon-pill-btn" id="btn-download-design" download="portnyazhka-design.png">Скачать</a>
+                    </div>
+                  </div>
+                  <p id="design-summary-text" class="body-text"></p>
+                  <div class="section-row">
+                    <h3>Разделение цветов по Pantone</h3>
+                    <button class="text-btn" id="btn-copy-palette">Копировать палитру</button>
+                  </div>
+                  <div id="design-swatches-list" class="swatches-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: COLOR FINDER -->
+        <section class="tab-panel" id="tab-colors" aria-labelledby="colors-heading">
+          <div class="two-col-grid">
+            <div class="col-stack">
+              <div class="header-card tertiary-header">
+                <span class="badge-pill dark-pill">Pantone TCX</span>
+                <h1 id="colors-heading" class="card-hero-title">Поиск цвета Pantone</h1>
+                <p class="card-hero-sub">Определение фона и оттенков узора по фото</p>
+              </div>
+
+              <div class="card">
+                <div class="action-row">
+                  <label class="btn-primary flex-1 file-btn">
+                    <input id="input-camera-photo" type="file" accept="image/*" capture="environment" class="sr-only" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                    Включить камеру
+                  </label>
+                  <label class="btn-outlined flex-1 file-btn">
+                    <input id="input-gallery-photo" type="file" accept="image/*" class="sr-only" />
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                    Загрузить фото
+                  </label>
+                </div>
+
+                <div id="color-preview-wrap" class="photo-preview-wrap hidden">
+                  <img id="color-preview-img" alt="Выбранная фотография дизайна" />
+                  <div class="photo-actions-bar">
+                    <button class="btn-outlined small-btn" id="btn-reanalyze-colors">Повторить анализ</button>
+                    <button class="text-btn" id="btn-offline-colors">Офлайн-подбор по пикселям</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-stack">
+              <div class="card" id="colors-output-card">
+                <div id="colors-idle" class="empty-box">
+                  <div class="empty-circle tertiary-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.71 5.63l-2.34-2.34a.996.996 0 0 0-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42z"/></svg>
+                  </div>
+                  <h3>Анализ цвета в дизайне</h3>
+                  <p>Сфотографируйте ткань или загрузите изображение — мы определим цвет фона и номера Pantone TCX для каждого элемента узора (с ключом Gemini через ИИ, а без ключа — локально по пикселям).</p>
+                </div>
+
+                <div id="colors-loading" class="loading-box hidden">
+                  <div class="spinner"></div>
+                  <p>Анализируем фотографию и подбираем цвета Pantone…</p>
+                </div>
+
+                <div id="colors-error" class="error-box hidden">
+                  <p id="colors-error-text"></p>
+                  <button class="btn-outlined" id="btn-retry-colors">Повторить анализ</button>
+                </div>
+
+                <div id="colors-result" class="result-stack hidden">
+                  <div class="mode-badge" id="colors-mode-badge"></div>
+                  <div>
+                    <span class="field-label">Описание композиции</span>
+                    <p id="colors-summary-text" class="body-text"></p>
+                  </div>
+                  <div>
+                    <span class="field-label">Фон дизайна</span>
+                    <div id="colors-bg-swatch" class="swatches-list"></div>
+                  </div>
+                  <div>
+                    <span class="field-label">Цвета элементов по Pantone</span>
+                    <div id="colors-elements-list" class="swatches-list"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Mobile Bottom Navigation (< 840px) -->
+      <nav class="bottom-nav" aria-label="Нижняя навигация">
+        <button class="bottom-nav-item active" data-tab="yield">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
+          </span>
+          <span class="nav-label">Выход</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="design">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8z"/></svg>
+          </span>
+          <span class="nav-label">Дизайн</span>
+        </button>
+        <button class="bottom-nav-item" data-tab="colors">
+          <span class="nav-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.71 5.63l-2.34-2.34a.996.996 0 0 0-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12c.4-.4.4-1.03.01-1.42z"/></svg>
+          </span>
+          <span class="nav-label">Цвет</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Settings & iOS Install Modal -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Настройки и установка на iOS</h2>
+        <button class="icon-btn" id="btn-close-settings" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="ios-install-box">
+          <h3>Как установить на iPhone как приложение</h3>
+          <ol>
+            <li>Откройте этот сайт в браузере <strong>Safari</strong> на iPhone/iPad.</li>
+            <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>
+            <li>Выберите <strong>«На экран „Домой“»</strong> → <strong>«Добавить»</strong>.</li>
+          </ol>
+          <p class="muted-note">После этого «Портняжка» открывается на весь экран с иконкой на рабочем столе и работает офлайн (калькулятор и базовый подбор Pantone по фото).</p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="field-group">
+          <label for="input-api-key" class="field-label">Gemini API Key (необязательно для калькулятора)</label>
+          <input id="input-api-key" class="text-input" type="password" placeholder="AIza..." autocomplete="off" />
+          <p class="muted-note">Ключ сохраняется только в памяти браузера вашего устройства (localStorage) и используется для вкладок «Дизайн» и «Цвет».</p>
+        </div>
+
+        <div class="field-group">
+          <label for="input-proxy-url" class="field-label">Либо URL вашего прокси (Cloudflare Worker)</label>
+          <input id="input-proxy-url" class="text-input" type="url" placeholder="https://portnyazhka-proxy.yourname.workers.dev" autocomplete="off" />
+          <p class="muted-note">Если указать прокси-сервер, ключ не нужно вводить на телефоне — он хранится на сервере.</p>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary flex-1" id="btn-save-settings">Сохранить</button>
+          <button class="btn-outlined" id="btn-clear-settings">Очистить ключ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom Image Modal -->
+  <div class="modal-backdrop hidden" id="zoom-modal" role="dialog" aria-modal="true" aria-label="Просмотр эскиза">
+    <div class="zoom-card">
+      <button class="zoom-close" id="btn-close-zoom" aria-label="Закрыть">×</button>
+      <img id="zoom-img" alt="Увеличенный дизайн трикотажа" />
+    </div>
+  </div>
+
+  <!-- Snackbar -->
+  <div class="snackbar hidden" id="snackbar" role="status" aria-live="polite"></div>
+
+  <script src="./pantone-db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
