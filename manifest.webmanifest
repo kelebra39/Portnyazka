@@ -1,0 +1,26 @@
+{
+  "name": "Портняжка — Ателье и расчёт ткани",
+  "short_name": "Портняжка",
+  "description": "Калькулятор выхода ткани по ширине рулона и граммажу, дизайн трикотажа и подбор цветов Pantone TCX.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#A64B38",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
